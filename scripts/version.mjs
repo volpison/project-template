@@ -40,12 +40,18 @@ export function matcherFor(entry) {
   }
 }
 
-/** Every configured file's version: { file: version | null }. `read(file)` gives a file's text, or null if it is missing. */
+/**
+ * The version of every configured entry: { label: version | null }. `read(file)` gives a file's text, or null if it is missing.
+ * The label is the file name; further entries for the same file get " (entry 2)" and so on, so none hides another.
+ */
 export function readVersions(files, read) {
   const out = {};
+  const seen = {};
   for (const entry of files) {
     const text = read(entry.file);
-    out[entry.file] = text === null ? null : (matcherFor(entry).exec(text)?.[2] ?? null);
+    const nth = (seen[entry.file] = (seen[entry.file] ?? 0) + 1);
+    const label = nth === 1 ? entry.file : `${entry.file} (entry ${nth})`;
+    out[label] = text === null ? null : (matcherFor(entry).exec(text)?.[2] ?? null);
   }
   return out;
 }

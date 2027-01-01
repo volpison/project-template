@@ -74,3 +74,12 @@ test("the config must have a files list", () => {
   assert.throws(() => loadConfig(() => "{}"), /files/);
   assert.throws(() => loadConfig(() => null), /missing/);
 });
+
+test("two versions in one file are checked separately", () => {
+  const entry = (name) => ({ file: "Cargo.lock", kind: "regex", pattern: `(name = "${name}"\\r?\\nversion = ")([^"]+)(")` });
+  const files = [entry("a"), entry("b")];
+  const lock = (a, b) => reader({ "Cargo.lock": `name = "a"\nversion = "${a}"\n\nname = "b"\nversion = "${b}"\n` });
+  assert.deepEqual(problems(readVersions(files, lock("1.0.0", "1.0.0")), "v1.0.0"), []);
+  assert.deepEqual(problems(readVersions(files, lock("2.0.0", "1.0.0")), "v1.0.0"), ["Cargo.lock says 2.0.0, but the tag is v1.0.0."]);
+  assert.deepEqual(problems(readVersions(files, lock("1.0.0", "2.0.0")), "v1.0.0"), ["Cargo.lock (entry 2) says 2.0.0, but the tag is v1.0.0."]);
+});
