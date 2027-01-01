@@ -2,7 +2,7 @@
 
 ## Core Principle
 
-Every individual is presumed innocent.  
+Every individual is presumed innocent.
 An innocent person enjoys all negative rights and owes nothing to anyone.
 
 Negative rights are rights of non-interference: freedom from aggression, harassment, fraud, theft, and coercion. No one is entitled to another person’s time, labor, speech, or resources.
@@ -23,8 +23,8 @@ Negative rights are rights of non-interference: freedom from aggression, harassm
 
 ## Enforcement
 
-Maintainers will act only on clear, demonstrated violations of the rules above.  
-Anonymous accusations alone are not sufficient. The presumption of innocence applies.  
+Maintainers will act only on clear, demonstrated violations of the rules above.
+Anonymous accusations alone are not sufficient. The presumption of innocence applies.
 Enforcement actions (warning, temporary restriction, or permanent ban from the repository) will be proportionate and based on evidence of actual harm or rule-breaking, not on group identity, opinions, or feelings.
 
 ## Scope
@@ -33,5 +33,5 @@ This Code of Conduct applies inside the project’s repositories, issue trackers
 
 ## Final Note
 
-Participation is voluntary. No one is owed a platform, attention, or agreement.  
+Participation is voluntary. No one is owed a platform, attention, or agreement.
 If you do not accept these terms, you are free not to contribute.
